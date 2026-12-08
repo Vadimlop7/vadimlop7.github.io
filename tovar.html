@@ -789,25 +789,34 @@
            ============================================================ */
         @media (max-width: 640px) {
 
-            .block2 h1 {
-                font-size: 26px;
+            /* Фон шапки: картинка растягивается на размер блока 2 */
+            .block1 {
+                background-image: none;
             }
 
+            .block2 {
+                background: url("fon.png") no-repeat center top;
+                background-size: 100% 100%;
+            }
+
+            /* Подзаголовок на 5px пониже: 8px + 5px = 13px */
             .block2 h2 {
-                font-size: 18px;
+                margin-top: 13px;
             }
 
-            /* В шапке картинка и прайс-блок друг под другом, компактнее */
-            .content {
-                gap: 18px;
+            /* Прайс-блок шапки: компактнее по высоте */
+            .content .price-block {
+                height: 280px;   /* 350px минус 20% */
             }
 
             .old-price {
                 font-size: 28px;
+                margin-top: 14px;
             }
 
             .new-price {
                 font-size: 24px;
+                margin-top: 12px;
             }
 
             .order-btn {
@@ -815,13 +824,27 @@
                 padding: 14px 0;
             }
 
-            /* Линии блока 3: текст 17px, заголовки 20px */
+            /* Линии блока 3: между линиями отступы больше на 20px (24px + 20px) */
+            .line {
+                padding: 44px 0;
+            }
+
+            /* Порядок в линии на телефоне: заголовок, потом картинка, потом текст.
+               display: contents делает h4 и p прямыми участниками flex-колонки */
             .line-text {
-                font-size: 17px;
+                display: contents;
             }
 
             .line-text h4 {
+                order: -1;
                 font-size: 20px;
+                margin-bottom: 14px;
+            }
+
+            /* Текст абзацев меньше на 20%: 17px → ~14px */
+            .line-text p {
+                font-size: 14px;
+                line-height: 1.5;
             }
 
             /* Заголовки секций 22px */
@@ -841,11 +864,9 @@
                 line-height: 1.55;
             }
 
-            .block6 .block6-gap { gap: 16px; }
-
-            /* Отзывы: звёзды вплотную к тексту справа */
+            /* Отзывы: текст распределяется по всей ширине белой рамки */
             .review {
-                padding: 12px 110px 30px 14px;
+                padding: 12px 14px 30px 14px;
             }
 
             .review-name {
@@ -855,6 +876,7 @@
 
             .review-text {
                 font-size: 14px;
+                text-align: justify;
             }
 
             .review-stars {
@@ -863,6 +885,11 @@
 
             .block7 h3 {
                 margin-top: 24px;
+            }
+
+            /* Блок 8: прайс-блок по высоте меньше на 20% (350px → 280px) */
+            .block8 .price-block {
+                height: 280px;
             }
 
             .block8 {
@@ -1031,7 +1058,6 @@
     <script>
         const track = document.getElementById('carouselTrack');
         const counter = document.getElementById('carouselCounter');
-        const carousel = document.getElementById('carousel');
         let current = 0;
 
         // Ширина слайда берётся фактическая — так карусель работает
