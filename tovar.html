@@ -557,25 +557,46 @@
         }
 
         /* ============================================================
-           АДАПТИВНАЯ ВЕРСИЯ: экраны МЕНЬШЕ 1300px (планшеты и уже)
+           АДАПТИВНАЯ ВЕРСИЯ: экраны МЕНЬШЕ 1300px — мобильный вариант.
+           Блоки с фонами растягиваются по ширине экрана,
+           содержимое центрируется, фоны растягиваются в размер блока.
            ============================================================ */
         @media (max-width: 1299px) {
 
-            /* Блок 2: вместо фиксированных 1360px — вся ширина с полями,
-               высота автоматическая по содержимому */
+            /* Фоны всех блоков — те же картинки, что и на десктопе,
+               но растягиваются ровно в размер блока, без обрезки */
+            .block3,
+            .block4,
+            .block5,
+            .block6,
+            .block7,
+            .block8 {
+                background-size: 100% 100%;
+            }
+
+            /* Фон шапки: картинка растягивается на размер блока 2 */
+            .block1 {
+                background-image: none;
+            }
+
             .block2 {
                 width: 100%;
                 height: auto;
                 padding: 24px 16px 30px;
+                background: url("fon.png") no-repeat center top;
+                background-size: 100% 100%;
             }
 
-            /* Заголовок и подзаголовок меньше, чтобы не переносились по слову */
             .block2 h1 {
                 font-size: 32px;
             }
 
+            /* Подзаголовок: 13px (18 − 5), всегда в одну строку,
+               отступ от заголовка 18px (13 + 5) */
             .block2 h2 {
-                font-size: 22px;
+                margin-top: 18px;
+                font-size: 13px;
+                white-space: nowrap;
             }
 
             /* Контент шапки: картинка над прайс-блоком, всё по центру */
@@ -591,31 +612,32 @@
                 text-align: center;
             }
 
-            /* Прайс-блок: не фиксированные 456px, а резиновая ширина */
+            /* Прайс-блок: резиновая ширина, высота на 20% меньше */
             .content .price-block {
                 width: 100%;
                 max-width: 456px;
                 min-width: 0;
                 margin: 0 auto;
+                height: 280px;   /* 350px минус 20% */
             }
 
-            /* Цены и кнопка компактнее */
             .old-price {
-                font-size: 34px;
-                margin-top: 18px;
-            }
-
-            .new-price {
                 font-size: 28px;
                 margin-top: 14px;
             }
 
-            .order-btn {
+            .new-price {
                 font-size: 24px;
-                padding: 16px 0;
+                margin-top: 12px;
             }
 
-            /* Блок 3: фиксированные высоты убраны, линии — вертикальный стек */
+            .order-btn {
+                font-size: 20px;
+                padding: 14px 0;
+            }
+
+            /* Блок 3: фиксированные высоты убраны, линии — вертикальный стек,
+               между линиями отступы больше на 20px (24px + 20px) */
             .block3 {
                 height: auto;
                 padding: 30px 0;
@@ -631,7 +653,7 @@
                 flex-direction: column;
                 height: auto;
                 gap: 24px;
-                padding: 24px 0;
+                padding: 44px 0;
             }
 
             /* Картинка в линии: резиновая, пропорции сохранены */
@@ -642,14 +664,30 @@
                 aspect-ratio: 538 / 716;
             }
 
+            /* Порядок в линии: заголовок, потом картинка, потом текст.
+               display: contents делает h4 и p прямыми участниками flex-колонки */
             .line-text {
-                font-size: 20px;
-                line-height: 1.5;
+                display: contents;
             }
 
+            /* Все три заголовка линий — одинаковый размер 15px (20 − 5) */
             .line-text h4 {
-                font-size: 24px;
+                order: -1;
+                font-size: 15px;
                 margin-bottom: 14px;
+            }
+
+            /* 1-й и 3-й заголовки — всегда в одну строку
+               (на 15px влезают даже на экране 320px) */
+            .block3-inner .line:nth-child(1) h4,
+            .block3-inner .line:nth-child(3) h4 {
+                white-space: nowrap;
+            }
+
+            /* Текст абзацев меньше на 20%: 17px → ~14px */
+            .line-text p {
+                font-size: 14px;
+                line-height: 1.5;
             }
 
             /* Блок 4: карусель резиновая, высота по пропорции */
@@ -659,7 +697,7 @@
             }
 
             .block4 h3 {
-                font-size: 26px;
+                font-size: 22px;
             }
 
             .carousel {
@@ -688,7 +726,7 @@
             }
 
             .block5 h3 {
-                font-size: 26px;
+                font-size: 22px;
             }
 
             .video-frame {
@@ -722,148 +760,6 @@
             }
 
             .block6 h3 {
-                font-size: 28px;
-                margin: 10px 0;
-            }
-
-            .block6 .specs {
-                font-size: 20px;
-                line-height: 1.6;
-            }
-
-            /* Блок 7: отзывы на всю ширину с полями */
-            .block7 {
-                height: auto;
-                padding-bottom: 20px;
-            }
-
-            .block7 h3 {
-                font-size: 26px;
-                margin: 30px 0 10px;
-            }
-
-            .reviews-block {
-                width: calc(100% - 32px);
-                max-width: 1000px;
-                margin: 20px 0 30px;
-            }
-
-            .review {
-                padding: 14px 120px 34px 16px;
-            }
-
-            .review-name {
-                font-size: 17px;
-            }
-
-            .review-text {
-                font-size: 15px;
-            }
-
-            .review-stars {
-                font-size: 18px;
-                right: 10px;
-                bottom: 8px;
-            }
-
-            /* Блок 8: прайс-блок резиновый, реквизиты ниже */
-            .block8 {
-                height: auto;
-                padding: 30px 16px 40px;
-            }
-
-            .block8 .price-block {
-                width: 100%;
-                max-width: 456px;
-                min-width: 0;
-                margin: 0 auto;
-            }
-
-            .legal-info {
-                margin-top: 40px;
-            }
-        }
-
-        /* ============================================================
-           МОБИЛЬНАЯ ВЕРСИЯ: экраны МЕНЬШЕ 640px (телефоны)
-           ============================================================ */
-        @media (max-width: 640px) {
-
-            /* Фон шапки: картинка растягивается на размер блока 2 */
-            .block1 {
-                background-image: none;
-            }
-
-            .block2 {
-                background: url("fon.png") no-repeat center top;
-                background-size: 100% 100%;
-            }
-
-            /* Подзаголовок всегда в одну строку */
-            .block2 h2 {
-                margin-top: 13px;
-                white-space: nowrap;
-            }
-
-            /* Прайс-блок шапки: компактнее по высоте */
-            .content .price-block {
-                height: 280px;   /* 350px минус 20% */
-            }
-
-            .old-price {
-                font-size: 28px;
-                margin-top: 14px;
-            }
-
-            .new-price {
-                font-size: 24px;
-                margin-top: 12px;
-            }
-
-            .order-btn {
-                font-size: 20px;
-                padding: 14px 0;
-            }
-
-            /* Линии блока 3: между линиями отступы больше на 20px (24px + 20px) */
-            .line {
-                padding: 44px 0;
-            }
-
-            /* Порядок в линии на телефоне: заголовок, потом картинка, потом текст.
-               display: contents делает h4 и p прямыми участниками flex-колонки */
-            .line-text {
-                display: contents;
-            }
-
-            .line-text h4 {
-                order: -1;
-                font-size: 20px;
-                margin-bottom: 14px;
-            }
-
-            /* 1-й и 3-й заголовки линий — всегда в одну строку
-               (18px, чтобы «НАДЕЖНОСТЬ И ПРОЧНОСТЬ» влезала даже на 320px) */
-            .block3-inner .line:nth-child(1) h4,
-            .block3-inner .line:nth-child(3) h4 {
-                white-space: nowrap;
-                font-size: 18px;
-            }
-
-            /* Текст абзацев меньше на 20%: 17px → ~14px */
-            .line-text p {
-                font-size: 14px;
-                line-height: 1.5;
-            }
-
-            /* Заголовки секций 22px */
-            .block4 h3,
-            .block5 h3,
-            .block7 h3 {
-                font-size: 22px;
-            }
-
-            .block6 h3 {
                 font-size: 24px;
                 margin: 8px 0;
             }
@@ -873,8 +769,23 @@
                 line-height: 1.55;
             }
 
-            /* Отзывы: без justify — обычные пробелы,
-               перенос слов по слогам с дефисом */
+            /* Блок 7: отзывы на всю ширину с полями */
+            .block7 {
+                height: auto;
+                padding-bottom: 20px;
+            }
+
+            .block7 h3 {
+                font-size: 22px;
+                margin-top: 24px;
+            }
+
+            .reviews-block {
+                width: calc(100% - 32px);
+                max-width: 1000px;
+                margin: 20px 0 30px;
+            }
+
             .review {
                 padding: 12px 14px 30px 14px;
             }
@@ -884,6 +795,7 @@
                 margin-bottom: 8px;
             }
 
+            /* Отзывы: обычные пробелы, перенос слов по слогам с дефисом */
             .review-text {
                 font-size: 14px;
                 text-align: left;
@@ -895,24 +807,25 @@
                 font-size: 16px;
             }
 
-            .block7 h3 {
-                margin-top: 24px;
-            }
-
-            /* Блок 8: прайс-блок по высоте меньше на 20% (350px → 280px) */
-            .block8 .price-block {
-                height: 280px;
-            }
-
+            /* Блок 8: прайс-блок резиновый, высота на 20% меньше, реквизиты ниже */
             .block8 {
+                height: auto;
                 padding: 20px 16px 30px;
             }
 
-            /* Реквизиты: каждая строка — одной строкой, без переносов */
+            .block8 .price-block {
+                width: 100%;
+                max-width: 456px;
+                min-width: 0;
+                margin: 0 auto;
+                height: 280px;   /* 350px минус 20% */
+            }
+
             .legal-info {
                 margin-top: 30px;
             }
 
+            /* Реквизиты: каждая строка — одной строкой, без переносов */
             .legal-info p {
                 white-space: nowrap;
             }
