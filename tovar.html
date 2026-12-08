@@ -799,9 +799,10 @@
                 background-size: 100% 100%;
             }
 
-            /* Подзаголовок на 5px пониже: 8px + 5px = 13px */
+            /* Подзаголовок всегда в одну строку */
             .block2 h2 {
                 margin-top: 13px;
+                white-space: nowrap;
             }
 
             /* Прайс-блок шапки: компактнее по высоте */
@@ -841,6 +842,14 @@
                 margin-bottom: 14px;
             }
 
+            /* 1-й и 3-й заголовки линий — всегда в одну строку
+               (18px, чтобы «НАДЕЖНОСТЬ И ПРОЧНОСТЬ» влезала даже на 320px) */
+            .block3-inner .line:nth-child(1) h4,
+            .block3-inner .line:nth-child(3) h4 {
+                white-space: nowrap;
+                font-size: 18px;
+            }
+
             /* Текст абзацев меньше на 20%: 17px → ~14px */
             .line-text p {
                 font-size: 14px;
@@ -864,7 +873,8 @@
                 line-height: 1.55;
             }
 
-            /* Отзывы: текст распределяется по всей ширине белой рамки */
+            /* Отзывы: без justify — обычные пробелы,
+               перенос слов по слогам с дефисом */
             .review {
                 padding: 12px 14px 30px 14px;
             }
@@ -876,7 +886,9 @@
 
             .review-text {
                 font-size: 14px;
-                text-align: justify;
+                text-align: left;
+                -webkit-hyphens: auto;
+                hyphens: auto;
             }
 
             .review-stars {
@@ -896,8 +908,13 @@
                 padding: 20px 16px 30px;
             }
 
+            /* Реквизиты: каждая строка — одной строкой, без переносов */
             .legal-info {
                 margin-top: 30px;
+            }
+
+            .legal-info p {
+                white-space: nowrap;
             }
         }
     </style>
