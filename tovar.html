@@ -60,7 +60,7 @@
         .block2 h2 {
             margin: 8px 0 0;
             font-family: Arial, sans-serif;
-            font-size: 30px;
+            font-size: 35px;
             font-weight: 700;
             text-align: center;
             background: linear-gradient(180deg, #333333, #777777);
@@ -670,15 +670,15 @@
                 display: contents;
             }
 
-            /* Все три заголовка линий — одинаковый размер 15px (20 − 5) */
+            /* Единый размер всех трёх заголовков линий: 15px (20 − 5) */
             .line-text h4 {
                 order: -1;
                 font-size: 15px;
                 margin-bottom: 14px;
             }
 
-            /* 1-й и 3-й заголовки — всегда в одну строку
-               (на 15px влезают даже на экране 320px) */
+            /* 1-й и 3-й заголовки — только запрет переноса,
+               размер наследуется от общего правила и остаётся 15px */
             .block3-inner .line:nth-child(1) h4,
             .block3-inner .line:nth-child(3) h4 {
                 white-space: nowrap;
