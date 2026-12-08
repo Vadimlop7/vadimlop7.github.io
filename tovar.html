@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар со скидкой</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Блок 1: во всю ширину экрана, фон fon.png */
+        .block1 {
+            width: 100%;
+            background-image: url("fon.png");
+            background-repeat: no-repeat;
+            background-size: 100% auto;
+            background-position: center top;
+        }
+
+        /* Блок 2: ширина 1360px, высота 650px, по центру */
+        .block2 {
+            width: 1360px;
+            height: 650px;
+            margin: 0 auto;
+            padding-top: 30px;
+            text-transform: uppercase;
+        }
+
+        /* Заголовок: 41px, Montserrat ExtraBold */
+        .block2 h1 {
+            margin: 0;
+            font-family: "Montserrat", Arial, sans-serif;
+            font-size: 41px;
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(180deg, #111111, #4a4a4a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Слово LAMIN: голубой вертикальный градиент как у кнопки */
+        .blue-word {
+            background: linear-gradient(180deg, #2196f3, #9fd8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Подзаголовок: 30px, жирный, Arial */
+        .block2 h2 {
+            margin: 8px 0 0;
+            font-family: Arial, sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(180deg, #333333, #777777);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content {
+            display: flex;
+            align-items: center;
+            height: calc(100% - 90px);
+        }
+
+        /* Картинка слева с отступом 30px */
+        .img-block {
+            margin-left: 30px;
+        }
+
+        .img-block img {
+            max-width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* Прайс-блок: база для блоков 1 и 8 —
+           фон, скругления и высота задаются один раз здесь */
+        .price-block {
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            height: 350px;
+            text-align: center;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* В блоке 1 прайс-блок прижат вправо, ширина 436px */
+        .content .price-block {
+            width: 456px;
+            min-width: 436px;
+            margin-left: auto;
+            margin-right: 60px;
+        }
+
+        /* Первая строка: старая цена, градиент светлый сверху */
+        .old-price {
+            font-size: 45px;
+            font-weight: 700;
+            margin: 26px 0 0;
+            background: linear-gradient(180deg, #e8e8e8, #6e6e6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            text-decoration: line-through;
+            text-decoration-color: #777777;
+        }
+
+        /* Вторая строка: «Цена со скидкой:» */
+        .new-price {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 20px 0 0;
+            line-height: 1.2;
+            background: linear-gradient(180deg, #ffffff, #9a9a9a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* «3200 руб»: зелёный градиент, светлый сверху */
+        .green-price {
+            background: linear-gradient(180deg, #b9ffb9, #4fae4f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Кнопка: одна для обоих прайс-блоков, растягивается по ширине блока */
+        .order-btn {
+            margin-top: auto;
+            margin-bottom: 10px;
+            display: block;
+            width: 100%;
+            background: linear-gradient(180deg, #2196f3, #9fd8ff);
+            border: 2px solid #ffffff;
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+            padding: 20px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 32px;
+            font-weight: 800;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .order-btn:hover {
+            background: linear-gradient(180deg, #1a7fd4, #7cc4f5);
+        }
+
+        /* Блок 3: высота под три линии по 900px, фон f.png */
+        .block3 {
+            width: 100%;
+            height: 2700px;
+            background: #000000 url("f.png") no-repeat center center;
+            background-size: cover;
+        }
+
+        /* Внутренняя обёртка блока 3 — как блок 2, по центру */
+        .block3-inner {
+            width: 1360px;
+            height: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        /* Линия: картинка + текст рядом */
+        .line {
+            display: flex;
+            align-items: center;
+            gap: 70px;
+            height: 900px;
+        }
+
+        /* Рамка изображения: белый бордер 2px, изогнутые углы */
+        .line-img {
+            border: 2px solid #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            flex-shrink: 0;
+            width: 542px;           /* 538px картинка + 2px рамка с каждой стороны */
+            height: 720px;          /* 716px картинка + 2px рамка */
+        }
+
+        .line-img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;      /* заполняет рамку целиком, лишнее срезается */
+        }
+
+        /* Текст линии: свой контейнер, 28px, по центру */
+        .line-text {
+            color: #ffffff;
+            font-size: 28px;
+            line-height: 1.6;
+            text-align: center;
+            flex: 1;
+        }
+
+        /* Заголовок линии: 32px, жирный, на 20px выше основного текста */
+        .line-text h4 {
+            margin: 0 0 30px;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+        }
+
+        .line-text p {
+            margin: 0;
+        }
+
+        /* Зеркальные варианты: текст слева, картинка справа */
+        .line-reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Блок 4: высота 900px, фон fb.png, заголовок + карусель столбиком */
+        .block4 {
+            width: 100%;
+            height: 900px;
+            background: #ffffff url("fb.png") no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Заголовок: сплошной чёрный, без градиента и полоски */
+        .block4 h3 {
+            margin: 10px 0;
+            font-family: "Montserrat", Arial, sans-serif;
+            font-size: 34px;
+            font-weight: 900;
+            color: #000000;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Карусель: окно 558×736, светло-серая рамка 10px, радиус углов 10px;
+           внутри картинки остаются 538×716 */
+        .carousel {
+            position: relative;
+            width: 558px;           /* 538px картинка + 10px рамка с каждой стороны */
+            height: 736px;          /* 716px картинка + 10px рамка */
+            overflow: hidden;
+            border: 10px solid #d9d9d9;
+            border-radius: 10px;
+        }
+
+        /* Лента всех слайдов, сдвигается трансформом */
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-track img {
+            width: 538px;
+            height: 716px;
+            object-fit: cover;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        /* Счётчик «1/8» в правом верхнем углу слайда */
+        .carousel-counter {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 2;
+            padding: 4px 12px;
+            background: rgba(0, 0, 0, 0.55);
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        /* Стрелки */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 56px;
+            height: 56px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.45);
+            color: #ffffff;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .carousel-prev { left: 15px; }
+        .carousel-next { right: 15px; }
+
+        /* Блок 5: размер как блок 4, фон как блок 3 (f.png),
+           заголовок + видео столбиком */
+        .block5 {
+            width: 100%;
+            height: 900px;
+            background: #000000 url("f.png") no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Заголовок блока 5: вертикальный градиент белый — серый */
+        .block5 h3 {
+            margin: 10px 0;
+            font-family: "Montserrat", Arial, sans-serif;
+            font-size: 34px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff, #9a9a9a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Рамка видео: белая 10px, радиус углов 10px, внутри видео 538×716 */
+        .video-frame {
+            position: relative;
+            border: 10px solid #ffffff;
+            border-radius: 10px;
+            width: 558px;           /* 538px видео + 10px рамка с каждой стороны */
+            height: 736px;          /* 716px видео + 10px рамка */
+            overflow: hidden;
+        }
+
+        .video-frame video {
+            display: block;
+            width: 538px;
+            height: 716px;
+            object-fit: cover;      /* видео заполняет рамку целиком */
+            background: #000000;
+        }
+
+        /* Кнопка запуска: круг по центру с треугольной стрелкой */
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.55);
+            border: 3px solid #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        /* Треугольная стрелка внутри круга */
+        .play-btn::after {
+            content: "";
+            margin-left: 10px;      /* оптическая центровка треугольника */
+            border-left: 30px solid #ffffff;
+            border-top: 18px solid transparent;
+            border-bottom: 18px solid transparent;
+        }
+
+        .play-btn:hover {
+            background: rgba(0, 0, 0, 0.75);
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+
+        /* Пока видео играет — кнопка скрыта */
+        .video-frame.playing .play-btn {
+            display: none;
+        }
+
+        /* Блок 6: как блок 4 — фон fb.png, высота 900px,
+           заголовок «Характеристики» + список характеристик */
+        .block6 {
+            width: 100%;
+            height: 900px;
+            background: #ffffff url("fb.png") no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Заголовок блока 6: как в блоке 4 */
+        .block6 h3 {
+            margin: 30px 0;
+            font-family: "Montserrat", Arial, sans-serif;
+            font-size: 40px;
+            font-weight: 900;
+            color: #000000;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Список характеристик: шрифт меньше и тоньше заголовка */
+        .block6 .specs {
+            font-size: 30px;
+            font-weight: 400;
+            line-height: 1.7;
+            color: #000000;
+            text-align: center;
+        }
+
+        /* Каждая строка характеристики на своей строке */
+        .block6 .specs p {
+            margin: 0;
+        }
+
+        /* Блок 7: как блок 5 (фон f.png, градиентный заголовок),
+           вместо видео — колонка отзывов;
+           выравнивание от верхнего края, чтобы отступы от краёв были точными;
+           высота 980px — дополнительное место уходит в воздух под колонкой */
+        .block7 {
+            width: 100%;
+            height: 980px;
+            background: #000000 url("f.png") no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0;
+        }
+
+        /* Заголовок блока 7: как в блоке 5, сверху 50px от края блока */
+        .block7 h3 {
+            margin: 50px 0 10px;
+            font-family: "Montserrat", Arial, sans-serif;
+            font-size: 34px;
+            font-weight: 900;
+            text-align: center;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff, #9a9a9a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Колонка отзывов: белая рамка, прямые углы, ширина 1000px,
+           30px от заголовка и 50px до нижнего края блока */
+        .reviews-block {
+            width: 1000px;
+            margin: 30px 0 50px;
+            border: 3px solid #ffffff;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Один отзыв: прямоугольник с именем сверху,
+           звёзды в правом нижнем углу */
+        .review {
+            position: relative;
+            color: #ffffff;
+            padding: 14px 160px 40px 20px;   /* справа и снизу запас под звёзды */
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .review-name {
+            font-weight: 800;
+            font-size: 20px;
+            margin: 0 0 12px;
+        }
+
+        .review-text {
+            font-size: 18px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Звёзды: правый нижний угол отзыва */
+        .review-stars {
+            position: absolute;
+            right: 15px;
+            bottom: 10px;
+            color: #ffc107;         /* золотистый */
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        /* Блок 8: колонка — сверху прайс-блок, ниже на 100px — реквизиты.
+           Высота = 40 (сверху) + 350 (прайс-блок) + 100 (отступ) + ~40 (две строки) + 40 (снизу) */
+        .block8 {
+            width: 100%;
+            height: 570px;
+            background: #ffffff url("fb.png") no-repeat center center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Прайс-блок: 40px от верхнего края блока */
+        .block8 .price-block {
+            width: 456px;
+            min-width: 436px;
+            margin: 40px auto 0;
+        }
+
+        /* Реквизиты: 16px, на 100px ниже прайс-блока */
+        .legal-info {
+            margin-top: 100px;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: #333333;
+            text-align: center;
+        }
+
+        .legal-info p {
+            margin: 0;
+        }
+
+        /* ============================================================
+           АДАПТИВНАЯ ВЕРСИЯ: экраны МЕНЬШЕ 1300px (планшеты и уже)
+           ============================================================ */
+        @media (max-width: 1299px) {
+
+            /* Блок 2: вместо фиксированных 1360px — вся ширина с полями,
+               высота автоматическая по содержимому */
+            .block2 {
+                width: 100%;
+                height: auto;
+                padding: 24px 16px 30px;
+            }
+
+            /* Заголовок и подзаголовок меньше, чтобы не переносились по слову */
+            .block2 h1 {
+                font-size: 32px;
+            }
+
+            .block2 h2 {
+                font-size: 22px;
+            }
+
+            /* Контент шапки: картинка над прайс-блоком, всё по центру */
+            .content {
+                flex-direction: column;
+                height: auto;
+                gap: 24px;
+                padding: 10px 0 20px;
+            }
+
+            .img-block {
+                margin-left: 0;
+                text-align: center;
+            }
+
+            /* Прайс-блок: не фиксированные 456px, а резиновая ширина */
+            .content .price-block {
+                width: 100%;
+                max-width: 456px;
+                min-width: 0;
+                margin: 0 auto;
+            }
+
+            /* Цены и кнопка компактнее */
+            .old-price {
+                font-size: 34px;
+                margin-top: 18px;
+            }
+
+            .new-price {
+                font-size: 28px;
+                margin-top: 14px;
+            }
+
+            .order-btn {
+                font-size: 24px;
+                padding: 16px 0;
+            }
+
+            /* Блок 3: фиксированные высоты убраны, линии — вертикальный стек */
+            .block3 {
+                height: auto;
+                padding: 30px 0;
+            }
+
+            .block3-inner {
+                width: 100%;
+                height: auto;
+                padding: 0 16px;
+            }
+
+            .line {
+                flex-direction: column;
+                height: auto;
+                gap: 24px;
+                padding: 24px 0;
+            }
+
+            /* Картинка в линии: резиновая, пропорции сохранены */
+            .line-img {
+                width: 100%;
+                max-width: 542px;
+                height: auto;
+                aspect-ratio: 538 / 716;
+            }
+
+            .line-text {
+                font-size: 20px;
+                line-height: 1.5;
+            }
+
+            .line-text h4 {
+                font-size: 24px;
+                margin-bottom: 14px;
+            }
+
+            /* Блок 4: карусель резиновая, высота по пропорции */
+            .block4 {
+                height: auto;
+                padding: 30px 16px;
+            }
+
+            .block4 h3 {
+                font-size: 26px;
+            }
+
+            .carousel {
+                width: 100%;
+                max-width: 558px;
+                height: auto;
+                aspect-ratio: 538 / 716;
+            }
+
+            /* Картинки в карусели тянутся по ширине окна */
+            .carousel-track img {
+                width: 100%;
+                height: 100%;
+            }
+
+            .carousel-arrow {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+            }
+
+            /* Блок 5: видео резиновое, пропорции сохранены */
+            .block5 {
+                height: auto;
+                padding: 30px 16px;
+            }
+
+            .block5 h3 {
+                font-size: 26px;
+            }
+
+            .video-frame {
+                width: 100%;
+                max-width: 558px;
+                height: auto;
+                aspect-ratio: 538 / 716;
+            }
+
+            .video-frame video {
+                width: 100%;
+                height: 100%;
+            }
+
+            .play-btn {
+                width: 72px;
+                height: 72px;
+            }
+
+            .play-btn::after {
+                border-left: 22px solid #ffffff;
+                border-top: 14px solid transparent;
+                border-bottom: 14px solid transparent;
+                margin-left: 7px;
+            }
+
+            /* Блок 6: характеристики компактнее */
+            .block6 {
+                height: auto;
+                padding: 30px 16px;
+            }
+
+            .block6 h3 {
+                font-size: 28px;
+                margin: 10px 0;
+            }
+
+            .block6 .specs {
+                font-size: 20px;
+                line-height: 1.6;
+            }
+
+            /* Блок 7: отзывы на всю ширину с полями */
+            .block7 {
+                height: auto;
+                padding-bottom: 20px;
+            }
+
+            .block7 h3 {
+                font-size: 26px;
+                margin: 30px 0 10px;
+            }
+
+            .reviews-block {
+                width: calc(100% - 32px);
+                max-width: 1000px;
+                margin: 20px 0 30px;
+            }
+
+            .review {
+                padding: 14px 120px 34px 16px;
+            }
+
+            .review-name {
+                font-size: 17px;
+            }
+
+            .review-text {
+                font-size: 15px;
+            }
+
+            .review-stars {
+                font-size: 18px;
+                right: 10px;
+                bottom: 8px;
+            }
+
+            /* Блок 8: прайс-блок резиновый, реквизиты ниже */
+            .block8 {
+                height: auto;
+                padding: 30px 16px 40px;
+            }
+
+            .block8 .price-block {
+                width: 100%;
+                max-width: 456px;
+                min-width: 0;
+                margin: 0 auto;
+            }
+
+            .legal-info {
+                margin-top: 40px;
+            }
+        }
+
+        /* ============================================================
+           МОБИЛЬНАЯ ВЕРСИЯ: экраны МЕНЬШЕ 640px (телефоны)
+           ============================================================ */
+        @media (max-width: 640px) {
+
+            .block2 h1 {
+                font-size: 26px;
+            }
+
+            .block2 h2 {
+                font-size: 18px;
+            }
+
+            /* В шапке картинка и прайс-блок друг под другом, компактнее */
+            .content {
+                gap: 18px;
+            }
+
+            .old-price {
+                font-size: 28px;
+            }
+
+            .new-price {
+                font-size: 24px;
+            }
+
+            .order-btn {
+                font-size: 20px;
+                padding: 14px 0;
+            }
+
+            /* Линии блока 3: текст 17px, заголовки 20px */
+            .line-text {
+                font-size: 17px;
+            }
+
+            .line-text h4 {
+                font-size: 20px;
+            }
+
+            /* Заголовки секций 22px */
+            .block4 h3,
+            .block5 h3,
+            .block7 h3 {
+                font-size: 22px;
+            }
+
+            .block6 h3 {
+                font-size: 24px;
+                margin: 8px 0;
+            }
+
+            .block6 .specs {
+                font-size: 16px;
+                line-height: 1.55;
+            }
+
+            .block6 .block6-gap { gap: 16px; }
+
+            /* Отзывы: звёзды вплотную к тексту справа */
+            .review {
+                padding: 12px 110px 30px 14px;
+            }
+
+            .review-name {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+
+            .review-text {
+                font-size: 14px;
+            }
+
+            .review-stars {
+                font-size: 16px;
+            }
+
+            .block7 h3 {
+                margin-top: 24px;
+            }
+
+            .block8 {
+                padding: 20px 16px 30px;
+            }
+
+            .legal-info {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="block1">
+        <div class="block2">
+            <h1>МУЖСКИЕ КОЖАНЫЕ КЕДЫ <span class="blue-word">LAMIN</span></h1>
+            <h2>КОГДА УДОБНО - ЭТО СТИЛЬНО</h2>
+
+            <div class="content">
+                <div class="img-block">
+                    <img src="kross3.png" alt="Изображение товара">
+                </div>
+                <div class="price-block">
+                    <p class="old-price">Цена: <s>6400 руб</s></p>
+                    <p class="new-price">Цена со скидкой:<br><span class="green-price">3200 руб</span></p>
+                    <a class="order-btn" href="https://www.ozon.ru">Заказать на ОЗОН</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 3: три линии картинка/текст на фоне f.png -->
+        <div class="block3">
+            <div class="block3-inner">
+
+                <!-- Линия 1: слева картинка, справа текст -->
+                <div class="line">
+                    <div class="line-img">
+                        <img src="lampics/1.png" alt="Кеды крупным планом">
+                    </div>
+                    <div class="line-text">
+                        <h4>Комфорт и удобство</h4>
+                        <p>Мужские кеды Lamin — это удобство, которое чувствуется с первого шага. Мягкая кожа не натирает и деликатно подстраивается под форму стопы, исключая дискомфорт даже при долгой ходьбе. Анатомическая стелька и правильная посадка свода поддерживают ногу, снижая усталость к концу дня, а лёгкая, но прочная подошва с гибкой конструкцией не сковывает движения и делает каждый шаг мягче. К тому же, дышащая структура натуральной кожи помогает поддерживать комфортный микроклимат внутри обуви</p>
+                    </div>
+                </div>
+
+                <!-- Линия 2: слева текст, справа картинка -->
+                <div class="line line-reverse">
+                    <div class="line-img">
+                        <img src="lampics/2.png" alt="Кеды сбоку">
+                    </div>
+                    <div class="line-text">
+                        <h4>Всегда актуальный стиль</h4>
+                        <p>Черно-белый цвет — это та классика, которая всегда выглядит уместно и современно. Контрастное сочетание чёрного и белого само по себе является стильным акцентом и не требует ярких деталей. Натуральная кожа придаёт обуви благородный вид: ровный блеск, чёткие линии и ощущение дорогой вещи. Их дизайн делает кеды универсальными — они одинаково хорошо смотрятся с джинсами, чиносами и даже с более строгим casual - образом, а чистые силуэты без лишнего декора подчёркивают вкус владельца, а не кричат о себе. Чёрные элементы визуально вытягивают ногу, а белые добавляют свежести и лёгкости образу</p>
+                    </div>
+                </div>
+
+                <!-- Линия 3: снова слева картинка, справа текст -->
+                <div class="line">
+                    <div class="line-img">
+                        <img src="lampics/3.png" alt="Кеды в деталях">
+                    </div>
+                    <div class="line-text">
+                        <h4>Надежность и прочность</h4>
+                        <p>Эти кеды созданы, чтобы служить долго, а не один сезон. Натуральная кожа отличается высокой прочностью: она не рвётся, не трескается на сгибах и устойчива к ежедневным нагрузкам. К тому же, усиленные швы и двойная строчка в зонах напряжения надёжно скрепляют детали, не позволяя обуви расходиться. Их плотная подошва из износостойкого материала выдерживает асфальт, плитку и лёгкое бездорожье без потери формы. Качественная фурнитура и фиксирующие элементы не расшатываются со временем даже при активной носке</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Блок 4: заголовок + карусель из 8 изображений на фоне fb.png -->
+        <div class="block4">
+            <h3>Фотообзор раскроет преимущества</h3>
+            <div class="carousel" id="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <img src="lampics/1.png" alt="Слайд 1">
+                    <img src="lampics/2.png" alt="Слайд 2">
+                    <img src="lampics/3.png" alt="Слайд 3">
+                    <img src="lampics/4.png" alt="Слайд 4">
+                    <img src="lampics/5.png" alt="Слайд 5">
+                    <img src="lampics/6.png" alt="Слайд 6">
+                    <img src="lampics/7.png" alt="Слайд 7">
+                    <img src="lampics/8.png" alt="Слайд 8">
+                </div>
+                <div class="carousel-counter" id="carouselCounter">1/8</div>
+                <button class="carousel-arrow carousel-prev" onclick="moveSlide(-1)" aria-label="Назад">&#10094;</button>
+                <button class="carousel-arrow carousel-next" onclick="moveSlide(1)" aria-label="Вперёд">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Блок 5: заголовок + видео с превью 9.png и кнопкой запуска -->
+        <div class="block5">
+            <h3>ВИДЕООБЗОР ПОМОЖЕТ РЕШИТЬСЯ</h3>
+            <div class="video-frame" id="videoFrame">
+                <video id="promoVideo" src="video.mp4" poster="9.png" preload="metadata"></video>
+                <button class="play-btn" id="playBtn" aria-label="Запустить видео"></button>
+            </div>
+        </div>
+
+        <!-- Блок 6: заголовок «Характеристики» + список характеристик на фоне fb.png -->
+        <div class="block6">
+            <h3>Характеристики</h3>
+            <div class="specs">
+                <p>Материал стельки: Кожа</p>
+                <p>Материал подошвы: ТПУ</p>
+                <p>Сезон: На любой сезон</p>
+                <p>Страна бренда: Россия</p>
+                <p>Цвет: Черный с белым</p>
+                <p>Российский размер: 40-46</p>
+                <p>Пол: Мужской</p>
+                <p>Страна-изготовитель: Россия</p>
+                <p>Материал: Натуральная кожа</p>
+                <p>Материал подкладки обуви: Натуральная кожа</p>
+                <p>Высота подошвы, см: 3.5</p>
+                <p>Особенности модели: Легкая модель</p>
+                <p>Посадка: Нормальная</p>
+            </div>
+        </div>
+
+        <!-- Блок 7: оценка и отзывы на фоне f.png -->
+        <div class="block7">
+            <h3>ОЦЕНКА НА ОЗОН - 4.9</h3>
+            <div class="reviews-block">
+                <div class="review">
+                    <p class="review-name">Дмитрий</p>
+                    <p class="review-text">Кеды пришли быстро, кожа плотная и мягкая, швы ровные, размер подошёл точно, ношу каждый день</p>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <div class="review">
+                    <p class="review-name">Андрей</p>
+                    <p class="review-text">Отличная посадка, нога не устаёт за день, подошва гибкая, выглядят дороже своей цены. Рассматривал разные ваианты, другие хуже, но я выбрал эти за сочетание качеств. Баланс, на мой взгляд, отличный</p>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <div class="review">
+                    <p class="review-name">Сергей</p>
+                    <p class="review-text">Хорошие кеды, качество кожи приятное, но шнуровку пришлось слегка укоротить, в остальном покупкой доволен.</p>
+                    <span class="review-stars">★★★★</span>
+                </div>
+                <div class="review">
+                    <p class="review-name">Иван</p>
+                    <p class="review-text">Мягкая стелька реально работает, стопа не потеет, моются легко влажной салфеткой, цвет как на фото. Жене конечно очень понравилось)))</p>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <div class="review">
+                    <p class="review-name">Максим</p>
+                    <p class="review-text">Брал на подарок, упаковка аккуратная, получатель носит третий месяц без нареканий, за эти деньги находка</p>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 8: финальный призыв с ценами и кнопкой, ниже — реквизиты -->
+        <div class="block8">
+            <div class="price-block">
+                <p class="old-price">ЦЕНА: <s>6400 руб</s></p>
+                <p class="new-price">ЦЕНА СО СКИДКОЙ:<br><span class="green-price">3200 руб</span></p>
+                <a class="order-btn" href="https://www.ozon.ru">ЗАКАЗАТЬ НА ОЗОН</a>
+            </div>
+            <div class="legal-info">
+                <p>ИП Иванов Максим Сергеевич</p>
+                <p>ОГРНИП 31686170013322</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const track = document.getElementById('carouselTrack');
+        const counter = document.getElementById('carouselCounter');
+        const carousel = document.getElementById('carousel');
+        let current = 0;
+
+        // Ширина слайда берётся фактическая — так карусель работает
+        // и на десктопе (538px), и на мобильном, где слайд растянут на всю ширину окна
+        function getSlideWidth() {
+            const firstImg = track.querySelector('img');
+            return firstImg ? firstImg.getBoundingClientRect().width : 538;
+        }
+
+        function moveSlide(direction) {
+            current += direction;
+            // зацикливание: после последнего — первый, перед первым — последний
+            const totalSlides = track.children.length;
+            if (current < 0) current = totalSlides - 1;
+            if (current >= totalSlides) current = 0;
+            track.style.transform = 'translateX(-' + (current * getSlideWidth()) + 'px)';
+            counter.textContent = (current + 1) + '/' + totalSlides;
+        }
+
+        // При изменении размера окна (например, поворот телефона) пересчитать сдвиг
+        window.addEventListener('resize', function () {
+            track.style.transform = 'translateX(-' + (current * getSlideWidth()) + 'px)';
+        });
+
+        // Кнопка запуска видео: клик — старт, пауза и конец — кнопка возвращается
+        const video = document.getElementById('promoVideo');
+        const videoFrame = document.getElementById('videoFrame');
+        const playBtn = document.getElementById('playBtn');
+
+        playBtn.addEventListener('click', function () {
+            video.play();
+        });
+
+        video.addEventListener('play', function () {
+            videoFrame.classList.add('playing');
+        });
+
+        video.addEventListener('pause', function () {
+            videoFrame.classList.remove('playing');
+        });
+
+        video.addEventListener('ended', function () {
+            videoFrame.classList.remove('playing');
+        });
+    </script>
+</body>
+</html>
