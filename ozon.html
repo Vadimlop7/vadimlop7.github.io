@@ -2,15 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale="1">
-  <meta name="viewport" content="width=device-width, initial-scale="1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Коврик для мышки</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: center;
-      "padding-top": 15vh;
+      padding-top: 15vh;
       margin: 0;
     }
     .box { text-align: center; max-width: 420px; padding: 0 16px; }
@@ -33,7 +32,7 @@
 <main class="box">
   <h1>Коврик для мышки</h1>
   <p>Короткое описание товара и оффер.</p>
-  <button id="go-ozon" type="button">Открыть товар на Ozon2</button>
+  <button id="go-ozon" type="button">Открыть товар на Ozon</button>
 </main>
 
 <script>
@@ -48,7 +47,15 @@
   var PASS_THROUGH = ['yclid', 'utm_content', 'utm_term'];
 
   function buildOzonUrl() {
-    var ES5-совместимая сборка параметров, без внешних зависимостей.
+    var incoming = new URLSearchParams(window.location.search);
+    var url = new URL(OZON_URL);
+    PASS_THROUGH.forEach(function (key) {
+      var value = incoming.get(key);
+      if (value && !url.searchParams.has(key)) {
+        url.searchParams.set(key, value);
+      }
+    });
+    return url.toString();
   }
 
   function isAndroidChrome(ua) {
@@ -60,7 +67,7 @@
   // Открывает URL в конкретном браузере через intent — минуя диалог
   // «приложение или браузер» и передачу в приложение Ozon.
   // Если браузер недоступен, сработает browser_fallback_url.
-  function openInChrome(url, packageName) {
+  function openInBrowser(url, packageName) {
     var bare = url.replace(/^https?:\/\//, '');
     var fallback = encodeURIComponent(url);
     var intent = 'intent://' + bare +
@@ -77,11 +84,12 @@
 
     if (isAndroidChrome(ua)) {
       // Chrome: intent с package=com.android.chrome — без диалога.
-      openInChrome(url, 'com.android.chrome');
+      openInBrowser(url, 'com.android.chrome');
     } else if (/Android/i.test(ua) && /YaBrowser\//.test(ua)) {
       // Яндекс.Браузер: пробуем открыть ссылку в нём самом,
       // не отдавая её приложению Ozon.
-      openInChrome(ES5-совместимая сборка параметров, без внешних зависимостей.) {
+      openInBrowser(url, 'com.yandex.browser');
+    } else {
       // iOS и остальные браузеры: обычный переход.
       window.location.href = url;
     }
