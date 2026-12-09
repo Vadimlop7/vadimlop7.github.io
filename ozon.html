@@ -32,29 +32,29 @@
 <main class="box">
   <h1>Коврик для мышки</h1>
   <p>Короткое описание товара и оффер.</p>
-  <button id="go-ozon" type="button">Открыть товар на Ozon</button>
+  <button id="go-ozon" type="button">Открыть товар на Ozon5</button>
 </main>
 
 <script>
 (function () {
   'use strict';
 
-  // Ссылка из кабинета Ozon «Внешний трафик». Параметры в ней не трогаем.
-  var OZON_URL = 'https://ozon.ru/product/kovrik-dlya-myshki-5872966480/?hs=1';
-
-  // Что переносим с лендинга на Ozon.
-  // utm_source/utm_medium/utm_campaign уже зашиты в ссылку Ozon — их не дублируем.
-  var PASS_THROUGH = ['yclid', 'utm_content', 'utm_term'];
+  // Полная ссылка из кабинета Ozon «Внешний трафик»:
+  // utm_campaign/utm_medium/utm_source уже зашиты конструктором Ozon — их не трогаем.
+  var OZON_URL = 'https://ozon.ru/product/kovrik-dlya-myshki-5872966480/?hs=1' +
+    '&utm_campaign=vendor_org_3032597&utm_medium=cpc&utm_source=yandex_direct';
 
   function buildOzonUrl() {
     var incoming = new URLSearchParams(window.location.search);
     var url = new URL(OZON_URL);
-    PASS_THROUGH.forEach(function (key) {
-      var value = incoming.get(key);
-      if (value && !url.searchParams.has(key)) {
-        url.searchParams.set(key, value);
-      }
-    });
+
+    // Директ присылает только yclid. Кладём его в utm_term —
+    // только так Ozon увидит клик в отчёте «Внешний трафик».
+    var yclid = incoming.get('yclid');
+    if (yclid) {
+      url.searchParams.set('utm_term', yclid);
+    }
+
     return url.toString();
   }
 
@@ -86,7 +86,7 @@
       // Chrome: intent с package=com.android.chrome — без диалога.
       openInBrowser(url, 'com.android.chrome');
     } else if (/Android/i.test(ua) && /YaBrowser\//.test(ua)) {
-      // Яндекс.Браузер: пробуем открыть ссылку в нём самом,
+      // Яндекс.Браузер: открываем ссылку в нём самом,
       // не отдавая её приложению Ozon.
       openInBrowser(url, 'com.yandex.browser');
     } else {
