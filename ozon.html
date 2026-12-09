@@ -5,17 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Коврик для мышки</title>
   <style>
-    body { font-family: system-ui, sans-serif; display: flex; justify-content: center; padding-top: 15vh; }
-    .box { text-align: center; max-width: 420px; }
-    #go-ozon { padding: 14px 32px; font-size: 18px; border-radius: 10px; border: 0;
-               background: #005bff; color: #fff; cursor: pointer; margin-top: 16px; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding-top: 15vh;
+      margin: 0;
+    }
+    .box { text-align: center; max-width: 420px; padding: 0 16px; }
+    h1 { font-size: 26px; }
+    p { color: #444; line-height: 1.5; }
+    #go-ozon {
+      padding: 14px 32px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: 0;
+      background: #005bff;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    #go-ozon:active { opacity: 0.85; }
   </style>
 </head>
 <body>
 <main class="box">
   <h1>Коврик для мышки</h1>
   <p>Короткое описание товара и оффер.</p>
-  <button id="go-ozon" type="button">Открыть товар на Ozon</button>
+  <button id="go-ozon" type="button">Открыть товар на Ozon1</button>
 </main>
 
 <script>
@@ -41,14 +58,36 @@
     return url.toString();
   }
 
-  var ozonUrl = buildOzonUrl();
+  function isAndroidChrome(ua) {
+    return /Android/i.test(ua) &&
+           /Chrome\/|Chromium\//.test(ua) &&
+           !/OPR\/|Firefox|Edg\//.test(ua);
+  }
+
+  // Открывает URL в Chrome напрямую через intent — минуя диалог
+  // «приложение или браузер». Если Chrome недоступен,
+  // сработает browser_fallback_url.
+  function openInChrome(url) {
+    var bare = url.replace(/^https?:\/\//, '');
+    var fallback = encodeURIComponent(url);
+    var intent = 'intent://' + bare +
+      '#Intent;scheme=https;package=com.android.chrome;' +
+      'S.browser_fallback_url=' + fallback + ';end';
+    window.location.href = intent;
+  }
+
   var btn = document.getElementById('go-ozon');
 
-  // ВАЖНО: кнопка — не <a href="ozon.ru">. Прямой тап по ссылке на мобильных
-  // перехватывается приложением Ozon (Universal Links / App Links).
-  // Переход делаем через JS из обработчика клика.
   btn.addEventListener('click', function () {
-    window.location.href = ozonUrl;
+    var url = buildOzonUrl();
+    if (isAndroidChrome(navigator.userAgent)) {
+      // Android + Chrome: прямой intent в Chrome, без системного диалога.
+      openInChrome(url);
+    } else {
+      // iOS и остальные браузеры: обычный переход.
+      // iOS не триггерит Universal Links на location.href — откроется Safari.
+      window.location.href = url;
+    }
   });
 })();
 </script>
