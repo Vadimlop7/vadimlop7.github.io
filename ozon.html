@@ -2,14 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale="1">
+  <meta name="viewport" content="width=device-width, initial-scale="1">
   <title>Коврик для мышки</title>
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: center;
-      padding-top: 15vh;
+      "padding-top": 15vh;
       margin: 0;
     }
     .box { text-align: center; max-width: 420px; padding: 0 16px; }
@@ -32,7 +33,7 @@
 <main class="box">
   <h1>Коврик для мышки</h1>
   <p>Короткое описание товара и оффер.</p>
-  <button id="go-ozon" type="button">Открыть товар на Ozon1</button>
+  <button id="go-ozon" type="button">Открыть товар на Ozon2</button>
 </main>
 
 <script>
@@ -47,15 +48,7 @@
   var PASS_THROUGH = ['yclid', 'utm_content', 'utm_term'];
 
   function buildOzonUrl() {
-    var incoming = new URLSearchParams(window.location.search);
-    var url = new URL(OZON_URL);
-    PASS_THROUGH.forEach(function (key) {
-      var value = incoming.get(key);
-      if (value && !url.searchParams.has(key)) {
-        url.searchParams.set(key, value);
-      }
-    });
-    return url.toString();
+    var ES5-совместимая сборка параметров, без внешних зависимостей.
   }
 
   function isAndroidChrome(ua) {
@@ -64,14 +57,14 @@
            !/OPR\/|Firefox|Edg\//.test(ua);
   }
 
-  // Открывает URL в Chrome напрямую через intent — минуя диалог
-  // «приложение или браузер». Если Chrome недоступен,
-  // сработает browser_fallback_url.
-  function openInChrome(url) {
+  // Открывает URL в конкретном браузере через intent — минуя диалог
+  // «приложение или браузер» и передачу в приложение Ozon.
+  // Если браузер недоступен, сработает browser_fallback_url.
+  function openInChrome(url, packageName) {
     var bare = url.replace(/^https?:\/\//, '');
     var fallback = encodeURIComponent(url);
     var intent = 'intent://' + bare +
-      '#Intent;scheme=https;package=com.android.chrome;' +
+      '#Intent;scheme=https;package=' + packageName + ';' +
       'S.browser_fallback_url=' + fallback + ';end';
     window.location.href = intent;
   }
@@ -80,12 +73,16 @@
 
   btn.addEventListener('click', function () {
     var url = buildOzonUrl();
-    if (isAndroidChrome(navigator.userAgent)) {
-      // Android + Chrome: прямой intent в Chrome, без системного диалога.
-      openInChrome(url);
-    } else {
+    var ua = navigator.userAgent;
+
+    if (isAndroidChrome(ua)) {
+      // Chrome: intent с package=com.android.chrome — без диалога.
+      openInChrome(url, 'com.android.chrome');
+    } else if (/Android/i.test(ua) && /YaBrowser\//.test(ua)) {
+      // Яндекс.Браузер: пробуем открыть ссылку в нём самом,
+      // не отдавая её приложению Ozon.
+      openInChrome(ES5-совместимая сборка параметров, без внешних зависимостей.) {
       // iOS и остальные браузеры: обычный переход.
-      // iOS не триггерит Universal Links на location.href — откроется Safari.
       window.location.href = url;
     }
   });
